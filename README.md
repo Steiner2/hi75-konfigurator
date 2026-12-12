@@ -1,5 +1,7 @@
 # Hi75 Konfigurator
 
+🇩🇪 Deutsch · 🇬🇧 [English version](README.en.md)
+
 Ein schlanker Web-Konfigurator für die **Leobog Hi75** (kabelgebunden, RGB) – ähnlich wie VIA oder qmk.top, nur für das Originalprotokoll der Tastatur. Er läuft komplett im Browser, ohne Installation und ohne Treiber.
 
 **➜ Direkt öffnen: https://steiner2.github.io/hi75-konfigurator/**
