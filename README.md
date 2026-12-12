@@ -1,101 +1,101 @@
-# Hi75 Konfigurator
+# Hi75 Configurator
 
-🇩🇪 Deutsch · 🇬🇧 [English version](README.en.md)
+🇬🇧 English · 🇩🇪 [Deutsche Version](README.de.md)
 
-Ein schlanker Web-Konfigurator für die **Leobog Hi75** (kabelgebunden, RGB) – ähnlich wie VIA oder qmk.top, nur für das Originalprotokoll der Tastatur. Er läuft komplett im Browser, ohne Installation und ohne Treiber.
+A lightweight web configurator for the **Leobog Hi75** (wired, RGB) – similar to VIA or qmk.top, but for the keyboard's original protocol. It runs entirely in the browser, with no installation and no driver.
 
-**➜ Direkt öffnen: https://steiner2.github.io/hi75-konfigurator/**
+**➜ Open it: https://steiner2.github.io/hi75-konfigurator/**
 
-Die Oberfläche gibt es auf Deutsch und Englisch (Umschalter oben rechts).
+The interface is in English by default and also available in German (switch in the top right).
 
-> ⚠️ Inoffizielles Projekt, nicht mit Leobog verbunden. Die Nutzung erfolgt auf eigene Gefahr. Vor größeren Änderungen am besten eine Sicherung herunterladen.
+> ⚠️ Unofficial project, not affiliated with Leobog. Use at your own risk. Download a backup before making larger changes.
 
-## Funktionen
+## Features
 
-- **Tastenbelegung** für die Standard-Ebene und die FN-Ebene, dargestellt im echten Hi75-Layout
-  - normale Tasten, Kombinationen mit Strg/Shift/Alt/Win, Multimedia-Tasten
-  - Tastatur-Funktionen (Helligkeit, Lichteffekt, Win-Sperre, Windows-/Mac-Modus …)
-  - Zuweisen per Liste, Suche oder einfach durch Drücken der gewünschten Taste
-  - Markierung von ungespeicherten Änderungen und Abweichungen von der Werkseinstellung
-  - einzelne Tasten oder eine ganze Ebene auf Werkseinstellung zurücksetzen
-- **Beleuchtung**: 18 eingebaute Effekte, Helligkeit, Tempo, 8 Farben oder aus
-- **Sicherung** von Belegung und Licht als JSON-Datei, Wiederherstellen der Belegung
+- **Key mapping** for the base layer and the FN layer, shown in the real Hi75 layout
+  - regular keys, combinations with Ctrl/Shift/Alt/Win, multimedia keys
+  - keyboard functions (brightness, light effect, Win lock, Windows/Mac mode …)
+  - assign from a list, by search, or simply by pressing the key you want
+  - highlights unsaved changes and differences from the factory defaults
+  - reset single keys or a whole layer to factory defaults
+- **Lighting**: 18 built-in effects, brightness, speed, 8 colours, or off
+- **Backup** of key mapping and lighting as a JSON file, restore of the key mapping
 
-Noch nicht enthalten: Makros und Farben pro einzelner Taste.
+Not included yet: macros and per-key colours.
 
-## Voraussetzungen
+## Requirements
 
-- **Google Chrome oder Microsoft Edge** am Desktop (die Seite nutzt [WebHID](https://developer.mozilla.org/docs/Web/API/WebHID_API); Firefox und Safari unterstützen das nicht)
-- Die Hi75 **per USB-Kabel** angeschlossen – über 2,4 GHz oder Bluetooth ist keine Konfiguration möglich
-- Andere Programme, die die Tastatur ansteuern, **vollständig beendet** (z. B. SignalRGB, OpenRGB oder die Leobog-Software). Sonst kommen die Antworten der Tastatur durcheinander.
+- **Google Chrome or Microsoft Edge** on desktop (the page uses [WebHID](https://developer.mozilla.org/docs/Web/API/WebHID_API); Firefox and Safari do not support it)
+- The Hi75 connected **with the USB cable** – configuration over 2.4 GHz or Bluetooth is not possible
+- Other programs that control the keyboard **fully closed** (e.g. SignalRGB, OpenRGB or the Leobog software). Otherwise the keyboard's responses get mixed up.
 
-## Benutzung
+## Usage
 
-1. Seite öffnen und auf **Verbinden** klicken.
-2. Im Browser-Dialog den Eintrag **„Gaming Keyboard“** wählen.
-3. Taste anklicken, neue Belegung wählen und mit **Übernehmen** speichern.
+1. Open the page and click **Connect**.
+2. In the browser dialog choose **“Gaming Keyboard”**.
+3. Click a key, choose the new mapping and save with **Apply**.
 
-Die Änderungen werden direkt in der Tastatur gespeichert und bleiben auch an anderen PCs erhalten.
+Changes are stored in the keyboard itself and stay in place on other computers.
 
-### Offline / lokal nutzen
+### Offline / local use
 
-Unter [Releases](https://github.com/Steiner2/hi75-konfigurator/releases) gibt es die App als ZIP. Entpacken und unter Windows `Hi75-Konfigurator.bat` starten (benötigt Python). Alternativ in einem beliebigen Webserver den Ordner `web/` ausliefern – WebHID funktioniert nur über `https://` oder `http://localhost`, nicht beim direkten Öffnen der Datei.
+The [Releases](https://github.com/Steiner2/hi75-konfigurator/releases) page has the app as a ZIP. Extract it and run `Hi75-Konfigurator.bat` on Windows (requires Python). Alternatively serve the `web/` folder with any web server – WebHID only works over `https://` or `http://localhost`, not when opening the file directly.
 
-## Sicherheit
+## Safety
 
-Mehrere Marken verwenden dieselbe USB-ID (`258A:010C`) für unterschiedliche Tastaturen, und falsche Befehle können eine Tastatur unbrauchbar machen. Deshalb:
+Several brands use the same USB id (`258A:010C`) for different keyboards, and wrong commands can make a keyboard unusable. Therefore:
 
-- Die App fragt beim Verbinden die **Modellkennung** ab und arbeitet nur mit der Hi75 RGB (`03 00 00 00 00 9B`). Bei jeder anderen Kennung wird nichts geschrieben.
-- Jede Änderung ist ein **Lesen–Ändern–Schreiben** der Daten, die die Tastatur selbst liefert. Danach wird **zurückgelesen** und verglichen.
-- Firmware-Updates und Flashen sind bewusst **nicht** enthalten.
-- Die Seite sendet keine Daten ins Internet.
+- On connect the app reads the **model id** and only works with the Hi75 RGB (`03 00 00 00 00 9B`). For any other id nothing is written.
+- Every change is a **read–modify–write** of the data the keyboard itself returns, followed by a **readback** and comparison.
+- Firmware updates and flashing are deliberately **not** included.
+- The page sends no data to the internet.
 
-## Unterstützte Geräte
+## Supported devices
 
-| Gerät | USB-ID | Modellkennung | Status |
+| Device | USB id | Model id | Status |
 | --- | --- | --- | --- |
-| Leobog Hi75 (kabelgebunden, RGB) | `258A:010C` | `0x9B` | unterstützt |
+| Leobog Hi75 (wired, RGB) | `258A:010C` | `0x9B` | supported |
 
-Andere Modelle derselben Familie (Hi75 `0xA2`, A75, Hi8, Hi86, Hi98 …) nutzen sehr wahrscheinlich dasselbe Protokoll, haben aber ein anderes Layout. Sie werden aus Sicherheitsgründen abgelehnt, bis jemand sie mit echter Hardware prüft. Beiträge sind willkommen.
+Other models of the same family (Hi75 `0xA2`, A75, Hi8, Hi86, Hi98 …) very likely use the same protocol but have a different layout. For safety they are refused until someone verifies them on real hardware. Contributions are welcome.
 
-## Technischer Hintergrund
+## Technical background
 
-Die Konfiguration läuft über Interface 1 der Tastatur (Usage Page `0xFF00`) mit Feature-Report `0x06` (520 Byte):
+Configuration uses interface 1 of the keyboard (usage page `0xFF00`) with feature report `0x06` (520 bytes):
 
 ```
-[06, cmd, sub, 00, Seiten, Seite, Länge_lo, Länge_hi, Daten × 512]
+[06, cmd, sub, 00, pages, page, len_lo, len_hi, data × 512]
 ```
 
-Lesen = `cmd | 0x80` senden, dann Feature-Report `0x06` abholen.
+Read = send `cmd | 0x80`, then fetch feature report `0x06`.
 
-| Befehl | Inhalt |
+| Command | Content |
 | --- | --- |
-| `02` | Modellkennung (6 Byte) |
-| `03` | Tastenmatrix, `sub` = Ebene (128 × 4 Byte, Ende `00 00 5A A5`) |
-| `04` | Konfiguration: Effekt, Standby, Helligkeit/Tempo/Farbe pro Effekt (128 Byte, Ende `5A A5`) |
+| `02` | Model id (6 bytes) |
+| `03` | Key matrix, `sub` = layer (128 × 4 bytes, ends with `00 00 5A A5`) |
+| `04` | Configuration: effect, sleep, brightness/speed/colour per effect (128 bytes, ends with `5A A5`) |
 
-Ein Tasteneintrag (4 Byte) beginnt mit dem Typ: `00` Taste (`00 Modifier 00 HID-Code`), `02` Multimedia, `07`/`08` Tastatur-Funktionen, `0D` FN-Taste, `00000000` deaktiviert.
+A key entry (4 bytes) starts with its type: `00` key (`00 modifiers 00 HID usage`), `02` multimedia, `07`/`08` keyboard functions, `0D` FN key, `00000000` disabled.
 
-Quellen:
-- Tastenpositionen, Matrix-Indizes und Lichteffekte stammen aus der Gerätebeschreibung der offiziellen Software „LEOBOG ONE“ und wurden mit einer echten Hi75 abgeglichen.
-- Das Protokoll ist unabhängig dokumentiert im Projekt [AULA-F75-Studio](https://github.com/lalitmeena04/AULA-F75-Studio) (MIT) für die baugleiche Plattform der AULA F75 sowie in den Notizen von [FightingControlCenter](https://github.com/shybruh/FightingControlCenter-FCC/blob/main/docs/PROTOCOL-SINOWEALTH.md). Der Code hier ist eine eigene Umsetzung in JavaScript.
+Sources:
+- Key positions, matrix indices and light effects come from the device description of the official “LEOBOG ONE” software and were checked against a real Hi75.
+- The protocol is documented independently by [AULA-F75-Studio](https://github.com/lalitmeena04/AULA-F75-Studio) (MIT) for the identical AULA F75 platform and in the notes of [FightingControlCenter](https://github.com/shybruh/FightingControlCenter-FCC/blob/main/docs/PROTOCOL-SINOWEALTH.md). The code here is an independent JavaScript implementation.
 
-## Projektstruktur
+## Project structure
 
 ```
 web/
-  index.html    Oberfläche
-  app.js        Logik der Oberfläche
-  protocol.js   WebHID-Protokoll inkl. Sicherheitsprüfungen
-  keycodes.js   Tastencodes und Funktionsnamen
-  layout.js     Hi75-Layout und Werkseinstellungen
-  i18n.js       Texte Deutsch/Englisch
+  index.html    interface
+  app.js        interface logic
+  protocol.js   WebHID protocol incl. safety checks
+  keycodes.js   key codes and function names
+  layout.js     Hi75 layout and factory defaults
+  i18n.js       German/English texts
   style.css
-Hi75-Konfigurator.bat   lokaler Start unter Windows
+Hi75-Konfigurator.bat   local start on Windows
 ```
 
-Kein Build-Schritt nötig, die Dateien werden direkt ausgeliefert. Die GitHub-Pages-Seite wird bei jedem Push auf `main` automatisch aus `web/` veröffentlicht.
+No build step needed; the files are served as they are. The GitHub Pages site is published automatically from `web/` on every push to `main`.
 
-## Lizenz
+## License
 
-[MIT](LICENSE). „Leobog“ und „Hi75“ sind Marken ihrer jeweiligen Inhaber.
+[MIT](LICENSE). “Leobog” and “Hi75” are trademarks of their respective owners.

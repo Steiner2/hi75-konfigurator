@@ -1,4 +1,4 @@
-// Minimal i18n: German and English. Language = ?lang=, saved choice, else browser language.
+// Minimal i18n: English (default) and German. Language = ?lang=, saved choice, else English.
 (function () {
   "use strict";
   const D = {
@@ -111,7 +111,7 @@
   };
 
   const qs = new URLSearchParams(location.search).get("lang");
-  let lang = qs || localStorage.getItem("hi75.lang") || ((navigator.language || "en").toLowerCase().startsWith("de") ? "de" : "en");
+  let lang = qs || localStorage.getItem("hi75.lang") || "en"; // English by default, German via switch or ?lang=de
   if (!D[lang]) lang = "en";
 
   const listeners = [];
