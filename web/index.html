@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Web configurator for the Leobog Hi75 keyboard (WebHID) – key mapping, FN layer and lighting.">
+  <title>Hi75 Konfigurator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='3' width='14' height='10' rx='2' fill='%234d8dff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo">⌨</span> <span data-i18n="title">Hi75 Konfigurator</span></div>
+    <nav id="tabs" hidden>
+      <button data-tab="keys" data-i18n="tab.keys"></button>
+      <button data-tab="light" data-i18n="tab.light"></button>
+      <button data-tab="info" data-i18n="tab.info"></button>
+    </nav>
+    <div class="right">
+      <div class="seg langs"><button data-lang="de">DE</button><button data-lang="en">EN</button></div>
+      <span id="status" class="status"></span>
+      <button id="connect" class="primary" data-i18n="connect"></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="intro" class="card intro">
+      <div id="introBody">
+        <h2 data-i18n="intro.h"></h2>
+        <p data-i18n="intro.p"></p>
+        <ol>
+          <li data-i18n-html="intro.s1"></li>
+          <li data-i18n-html="intro.s2"></li>
+          <li data-i18n-html="intro.s3"></li>
+        </ol>
+        <button id="introConnect" class="primary big" data-i18n="connect"></button>
+        <p class="hint" data-i18n="intro.hint"></p>
+      </div>
+      <div id="unsupported" hidden>
+        <h2 data-i18n="msg.unsupportedH"></h2>
+        <p data-i18n="msg.unsupportedP"></p>
+      </div>
+    </section>
+
+    <section id="keys" hidden>
+      <div class="toolbar">
+        <div id="layerSwitch" class="seg">
+          <button data-layer="0" data-i18n="layer.base"></button>
+          <button data-layer="1" data-i18n="layer.fn"></button>
+        </div>
+        <span id="pendingInfo" class="muted"></span>
+        <div class="spacer"></div>
+        <button id="factoryLayer" class="ghost" data-i18n="factoryLayer"></button>
+        <button id="reload" class="ghost" data-i18n="reload"></button>
+        <button id="discard" class="ghost" data-i18n="discard"></button>
+        <button id="apply" class="primary" data-i18n="apply"></button>
+      </div>
+      <div class="card boardwrap"><div id="board"></div></div>
+      <div class="legendbar muted">
+        <span><i class="dot changed"></i> <span data-i18n="legend.changed"></span></span>
+        <span><i class="dot remapped"></i> <span data-i18n="legend.remapped"></span></span>
+      </div>
+      <div id="editor" class="card"></div>
+    </section>
+
+    <section id="light" hidden>
+      <div class="card"><h3 data-i18n="light.h"></h3><div id="lightBody"></div></div>
+    </section>
+
+    <section id="info" hidden>
+      <div class="card">
+        <h3 data-i18n="backup.h"></h3>
+        <p data-i18n="backup.p"></p>
+        <div class="row">
+          <button id="export" class="primary" data-i18n="backup.export"></button>
+          <label class="ghost filebtn"><span data-i18n="backup.import"></span><input id="import" type="file" accept=".json,application/json" hidden></label>
+        </div>
+      </div>
+      <div class="card">
+        <h3 data-i18n="device.h"></h3>
+        <p><span data-i18n="device.id"></span> <code id="infoIdentity"></code> (Leobog Hi75 RGB, USB 258A:010C)</p>
+        <details><summary data-i18n="device.raw"></summary><pre id="infoConfig"></pre></details>
+        <details open><summary data-i18n="device.log"></summary><pre id="log"></pre></details>
+      </div>
+    </section>
+  </main>
+  <footer><span data-i18n="footer"></span> · <a href="https://github.com/Steiner2/hi75-konfigurator">GitHub</a></footer>
+  <div id="toasts"></div>
+
+  <script src="i18n.js"></script>
+  <script src="layout.js"></script>
+  <script src="keycodes.js"></script>
+  <script src="protocol.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Herstellersoftware und lokale Dateien nicht veröffentlichen
+*.exe
+.claude/
+*.zip
+hi75-backup-*.json
